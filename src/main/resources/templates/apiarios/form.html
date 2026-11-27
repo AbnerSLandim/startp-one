@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Apiário | Startup One</title>
+</head>
+<body>
+
+<h1 th:text="${apiario.id == null ? 'Cadastrar Apiário' : 'Editar Apiário'}">
+    Cadastro de Apiário
+</h1>
+
+<form th:action="@{/apiarios/salvar}"
+      th:object="${apiario}"
+      method="post">
+
+    <input type="hidden" th:field="*{id}">
+
+    <div>
+        <label for="nome">Nome do apiário:</label>
+        <input type="text" id="nome" th:field="*{nome}">
+        <span th:if="${#fields.hasErrors('nome')}"
+              th:errors="*{nome}"></span>
+    </div>
+
+    <br>
+
+    <div>
+        <label for="localizacao">Localização:</label>
+        <input type="text" id="localizacao" th:field="*{localizacao}">
+        <span th:if="${#fields.hasErrors('localizacao')}"
+              th:errors="*{localizacao}"></span>
+    </div>
+
+    <br>
+
+    <div>
+        <label for="responsavel">Responsável:</label>
+        <input type="text" id="responsavel" th:field="*{responsavel}">
+        <span th:if="${#fields.hasErrors('responsavel')}"
+              th:errors="*{responsavel}"></span>
+    </div>
+
+    <br>
+
+    <button type="submit">Salvar</button>
+
+    <a th:href="@{/templates/apiarios}">Cancelar</a>
+
+</form>
+
+</body>
+</html>

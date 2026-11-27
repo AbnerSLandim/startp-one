@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colmeias | Startup One</title>
+</head>
+<body>
+
+<h1>Gerenciamento de Colmeias</h1>
+
+<a th:href="@{/}">Voltar ao início</a>
+<a th:href="@{/colmeias/novo}">Cadastrar colmeia</a>
+
+<hr>
+
+<h2>Colmeias cadastradas</h2>
+
+<p th:if="${#lists.isEmpty(colmeias)}">
+    Nenhuma colmeia cadastrada.
+</p>
+
+<table th:if="${not #lists.isEmpty(colmeias)}"
+       border="1" cellpadding="10">
+
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Identificação</th>
+        <th>Apiário</th>
+        <th>Tipo de abelha</th>
+        <th>Data de instalação</th>
+        <th>Status</th>
+        <th>Ações</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="colmeia : ${colmeias}">
+        <td th:text="${colmeia.id}"></td>
+        <td th:text="${colmeia.identificacao}"></td>
+        <td th:text="${colmeia.apiario.nome}"></td>
+        <td th:text="${colmeia.tipoAbelha}"></td>
+        <td th:text="${colmeia.dataInstalacao}"></td>
+        <td th:text="${colmeia.status}"></td>
+
+        <td>
+            <a th:href="@{/colmeias/{id}/editar(id=${colmeia.id})}">
+                Editar
+            </a>
+
+            <form th:action="@{/colmeias/{id}/excluir(id=${colmeia.id})}"
+                  method="post"
+                  style="display:inline">
+
+                <button type="submit">Excluir</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

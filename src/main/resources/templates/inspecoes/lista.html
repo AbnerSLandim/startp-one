@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inspeções | Startup One</title>
+</head>
+<body>
+
+<h1>Gerenciamento de Inspeções</h1>
+
+<a th:href="@{/}">Voltar ao início</a>
+<a th:href="@{/inspecoes/novo}">Registrar inspeção</a>
+
+<hr>
+
+<h2 th:if="${colmeia != null}"
+    th:text="'Histórico da colmeia ' + ${colmeia.identificacao}">
+    Histórico da colmeia
+</h2>
+
+<h2 th:if="${colmeia == null}">
+    Todas as inspeções
+</h2>
+
+<p th:if="${#lists.isEmpty(inspecoes)}">
+    Nenhuma inspeção cadastrada.
+</p>
+
+<table th:if="${not #lists.isEmpty(inspecoes)}"
+       border="1" cellpadding="10">
+
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Colmeia</th>
+        <th>Apiário</th>
+        <th>Data</th>
+        <th>Quadros ocupados</th>
+        <th>Condição da rainha</th>
+        <th>Alimento</th>
+        <th>Avaliação</th>
+        <th>Observações</th>
+        <th>Ações</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="inspecao : ${inspecoes}">
+        <td th:text="${inspecao.id}"></td>
+
+        <td th:text="${inspecao.colmeia.identificacao}"></td>
+
+        <td th:text="${inspecao.colmeia.apiario.nome}"></td>
+
+        <td th:text="${inspecao.dataInspecao}"></td>
+
+        <td th:text="${inspecao.quadrosOcupados}"></td>
+
+        <td th:text="${inspecao.condicaoRainha}"></td>
+
+        <td th:text="${inspecao.disponibilidadeAlimento}"></td>
+
+        <td th:text="${inspecao.avaliacaoGeral}"></td>
+
+        <td th:text="${inspecao.observacoes}"></td>
+
+        <td>
+            <a th:href="@{/inspecoes/{id}/editar(id=${inspecao.id})}">
+                Editar
+            </a>
+
+            <form th:action="@{/inspecoes/{id}/excluir(id=${inspecao.id})}"
+                  method="post"
+                  style="display:inline">
+
+                <button type="submit">Excluir</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

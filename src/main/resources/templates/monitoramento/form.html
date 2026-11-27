@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nova leitura - Startup One</title>
+</head>
+<body>
+
+<h1>Registrar leitura de monitoramento</h1>
+
+<p>
+    Nesta versão, os dados registrados manualmente também serão
+    identificados como simulados.
+</p>
+
+<form th:action="@{/monitoramento/salvar}"
+      th:object="${leitura}"
+      method="post">
+
+    <div>
+        <label for="colmeia">Colmeia:</label>
+
+        <select id="colmeia" th:field="*{colmeia.id}" required>
+            <option value="">Selecione uma colmeia</option>
+
+            <option th:each="colmeia : ${colmeias}"
+                    th:value="${colmeia.id}"
+                    th:text="${colmeia.identificacao}">
+            </option>
+        </select>
+
+        <p th:if="${#fields.hasErrors('colmeia')}"
+           th:errors="*{colmeia}"></p>
+    </div>
+
+    <div>
+        <label for="temperaturaCelsius">Temperatura (°C):</label>
+        <input type="number"
+               id="temperaturaCelsius"
+               th:field="*{temperaturaCelsius}"
+               step="0.01"
+               required>
+
+        <p th:if="${#fields.hasErrors('temperaturaCelsius')}"
+           th:errors="*{temperaturaCelsius}"></p>
+    </div>
+
+    <div>
+        <label for="umidadePercentual">Umidade (%):</label>
+        <input type="number"
+               id="umidadePercentual"
+               th:field="*{umidadePercentual}"
+               min="0"
+               max="100"
+               step="0.01"
+               required>
+
+        <p th:if="${#fields.hasErrors('umidadePercentual')}"
+           th:errors="*{umidadePercentual}"></p>
+    </div>
+
+    <div>
+        <label for="pesoKg">Peso (kg):</label>
+        <input type="number"
+               id="pesoKg"
+               th:field="*{pesoKg}"
+               min="0"
+               step="0.01"
+               required>
+
+        <p th:if="${#fields.hasErrors('pesoKg')}"
+           th:errors="*{pesoKg}"></p>
+    </div>
+
+    <br>
+
+    <button type="submit">Salvar leitura</button>
+
+    <a th:href="@{/monitoramento}">Cancelar</a>
+
+</form>
+
+</body>
+</html>

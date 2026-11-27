@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Colmeia | Startup One</title>
+</head>
+<body>
+
+<h1 th:text="${colmeia.id == null ? 'Cadastrar Colmeia' : 'Editar Colmeia'}">
+    Cadastro de Colmeia
+</h1>
+
+<form th:action="@{/colmeias/salvar}"
+      th:object="${colmeia}"
+      method="post">
+
+    <input type="hidden" th:field="*{id}">
+
+    <div>
+        <label for="identificacao">Identificação:</label>
+        <input type="text" id="identificacao"
+               th:field="*{identificacao}">
+
+        <span th:if="${#fields.hasErrors('identificacao')}"
+              th:errors="*{identificacao}"></span>
+    </div>
+
+    <br>
+
+    <div>
+        <label for="apiario">Apiário:</label>
+
+        <select id="apiario" th:field="*{apiario.id}">
+            <option value="">Selecione um apiário</option>
+
+            <option th:each="apiario : ${apiarios}"
+                    th:value="${apiario.id}"
+                    th:text="${apiario.nome}">
+            </option>
+        </select>
+
+        <span th:if="${#fields.hasErrors('apiario')}"
+              th:errors="*{apiario}"></span>
+    </div>
+
+    <br>
+
+    <div>
+        <label for="tipoAbelha">Tipo de abelha:</label>
+
+        <select id="tipoAbelha" th:field="*{tipoAbelha}">
+            <option value="">Selecione</option>
+            <option value="Apis mellifera">Apis mellifera</option>
+            <option value="Jataí">Jataí</option>
+            <option value="Mandaçaia">Mandaçaia</option>
+            <option value="Uruçu">Uruçu</option>
+            <option value="Outra">Outra</option>
+        </select>
+
+        <span th:if="${#fields.hasErrors('tipoAbelha')}"
+              th:errors="*{tipoAbelha}"></span>
+    </div>
+
+    <br>
+
+    <div>
+        <label for="dataInstalacao">Data de instalação:</label>
+
+        <input type="date" id="dataInstalacao"
+               th:field="*{dataInstalacao}">
+
+        <span th:if="${#fields.hasErrors('dataInstalacao')}"
+              th:errors="*{dataInstalacao}"></span>
+    </div>
+
+    <br>
+
+    <div>
+        <label for="status">Status:</label>
+
+        <select id="status" th:field="*{status}">
+            <option value="">Selecione</option>
+            <option value="Ativa">Ativa</option>
+            <option value="Inativa">Inativa</option>
+            <option value="Em manutenção">Em manutenção</option>
+        </select>
+
+        <span th:if="${#fields.hasErrors('status')}"
+              th:errors="*{status}"></span>
+    </div>
+
+    <br>
+
+    <button type="submit">Salvar</button>
+
+    <a th:href="@{/colmeias}">Cancelar</a>
+
+</form>
+
+</body>
+</html>

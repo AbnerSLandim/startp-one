@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Inspeção | Startup One</title>
+</head>
+<body>
+
+<h1 th:text="${inspecao.id == null ? 'Registrar Inspeção' : 'Editar Inspeção'}">
+    Registrar Inspeção
+</h1>
+
+<form th:action="@{/inspecoes/salvar}"
+      th:object="${inspecao}"
+      method="post">
+
+    <input type="hidden" th:field="*{id}">
+
+    <div>
+        <label for="colmeia">Colmeia:</label>
+
+        <select id="colmeia" th:field="*{colmeia.id}">
+            <option value="">Selecione uma colmeia</option>
+
+            <option th:each="colmeia : ${colmeias}"
+                    th:value="${colmeia.id}"
+                    th:text="${colmeia.identificacao + ' - ' + colmeia.apiario.nome}">
+            </option>
+        </select>
+
+        <span th:if="${#fields.hasErrors('colmeia')}"
+              th:errors="*{colmeia}"></span>
+    </div>
+
+    <br>
+
+    <div>
+        <label for="dataInspecao">Data da inspeção:</label>
+
+        <input type="date"
+               id="dataInspecao"
+               th:field="*{dataInspecao}">
+
+        <span th:if="${#fields.hasErrors('dataInspecao')}"
+              th:errors="*{dataInspecao}"></span>
+    </div>
+
+    <br>
+
+    <div>
+        <label for="quadrosOcupados">Quadros ocupados:</label>
+
+        <input type="number"
+               id="quadrosOcupados"
+               min="0"
+               max="30"
+               th:field="*{quadrosOcupados}">
+
+        <span th:if="${#fields.hasErrors('quadrosOcupados')}"
+              th:errors="*{quadrosOcupados}"></span>
+    </div>
+
+    <br>
+
+    <div>
+        <label for="condicaoRainha">Condição da rainha:</label>
+
+        <select id="condicaoRainha" th:field="*{condicaoRainha}">
+            <option value="">Selecione</option>
+            <option value="Presente e ativa">Presente e ativa</option>
+            <option value="Presente, pouca postura">Presente, pouca postura</option>
+            <option value="Não localizada">Não localizada</option>
+        </select>
+
+        <span th:if="${#fields.hasErrors('condicaoRainha')}"
+              th:errors="*{condicaoRainha}"></span>
+    </div>
+
+    <br>
+
+    <div>
+        <label for="disponibilidadeAlimento">
+            Disponibilidade de alimento:
+        </label>
+
+        <select id="disponibilidadeAlimento"
+                th:field="*{disponibilidadeAlimento}">
+            <option value="">Selecione</option>
+            <option value="Adequada">Adequada</option>
+            <option value="Baixa">Baixa</option>
+            <option value="Insuficiente">Insuficiente</option>
+        </select>
+
+        <span th:if="${#fields.hasErrors('disponibilidadeAlimento')}"
+              th:errors="*{disponibilidadeAlimento}"></span>
+    </div>
+
+    <br>
+
+    <div>
+        <label for="avaliacaoGeral">Avaliação geral:</label>
+
+        <select id="avaliacaoGeral" th:field="*{avaliacaoGeral}">
+            <option value="">Selecione</option>
+            <option value="Boa">Boa</option>
+            <option value="Atenção">Atenção</option>
+            <option value="Crítica">Crítica</option>
+        </select>
+
+        <span th:if="${#fields.hasErrors('avaliacaoGeral')}"
+              th:errors="*{avaliacaoGeral}"></span>
+    </div>
+
+    <br>
+
+    <div>
+        <label for="observacoes">Observações:</label>
+
+        <textarea id="observacoes"
+                  rows="5"
+                  cols="40"
+                  th:field="*{observacoes}">
+            </textarea>
+
+        <span th:if="${#fields.hasErrors('observacoes')}"
+              th:errors="*{observacoes}"></span>
+    </div>
+
+    <br>
+
+    <button type="submit">Salvar inspeção</button>
+
+    <a th:href="@{/inspecoes}">Cancelar</a>
+
+</form>
+
+</body>
+</html>

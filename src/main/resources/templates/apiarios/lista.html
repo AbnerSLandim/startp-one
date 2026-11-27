@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apiários | Startup One</title>
+</head>
+<body>
+
+<h1>Gerenciamento de Apiários</h1>
+
+<a th:href="@{/}">Voltar ao início</a>
+<a th:href="@{/apiarios/novo}">Cadastrar apiário</a>
+
+<hr>
+
+<h2>Apiários cadastrados</h2>
+
+<p th:if="${#lists.isEmpty(apiarios)}">
+    Nenhum apiário cadastrado.
+</p>
+
+<table th:if="${not #lists.isEmpty(apiarios)}" border="1" cellpadding="10">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Localização</th>
+        <th>Responsável</th>
+        <th>Data de cadastro</th>
+        <th>Ações</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="apiario : ${apiarios}">
+        <td th:text="${apiario.id}"></td>
+        <td th:text="${apiario.nome}"></td>
+        <td th:text="${apiario.localizacao}"></td>
+        <td th:text="${apiario.responsavel}"></td>
+        <td th:text="${apiario.dataCadastro}"></td>
+
+        <td>
+            <a th:href="@{/apiarios/{id}/editar(id=${apiario.id})}">
+                Editar
+            </a>
+
+            <form th:action="@{/apiarios/{id}/excluir(id=${apiario.id})}"
+                  method="post"
+                  style="display:inline">
+
+                <button type="submit">Excluir</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

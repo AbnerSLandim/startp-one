@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Monitoramento - Startup One</title>
+</head>
+<body>
+
+<h1>Monitoramento das Colmeias</h1>
+
+<p>
+    As leituras exibidas nesta versão do sistema são simuladas.
+    Elas não são provenientes de sensores físicos.
+</p>
+
+<hr>
+
+<h2>Gerar leitura simulada</h2>
+
+<form th:action="@{/monitoramento/simular}" method="post">
+
+    <label for="colmeiaId">Selecione a colmeia:</label>
+
+    <select id="colmeiaId" name="colmeiaId" required>
+        <option value="">Selecione</option>
+
+        <option th:each="colmeia : ${colmeias}"
+                th:value="${colmeia.id}"
+                th:text="${colmeia.identificacao}">
+        </option>
+    </select>
+
+    <button type="submit">Gerar leitura</button>
+</form>
+
+<p>
+    <a th:href="@{/monitoramento/novo}">
+        Registrar leitura manual
+    </a>
+</p>
+
+<p>
+    <a th:href="@{/}">Voltar ao início</a>
+</p>
+
+<hr>
+
+<h2 th:if="${colmeiaSelecionada == null}">
+    Histórico de todas as colmeias
+</h2>
+
+<h2 th:if="${colmeiaSelecionada != null}"
+    th:text="|Histórico da colmeia ${colmeiaSelecionada.identificacao}|">
+</h2>
+
+<table border="1" cellpadding="8">
+    <thead>
+    <tr>
+        <th>Colmeia</th>
+        <th>Temperatura (°C)</th>
+        <th>Umidade (%)</th>
+        <th>Peso (kg)</th>
+        <th>Data e hora</th>
+        <th>Origem</th>
+        <th>Histórico</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="leitura : ${leituras}">
+        <td th:text="${leitura.colmeia.identificacao}"></td>
+
+        <td th:text="${leitura.temperaturaCelsius}"></td>
+
+        <td th:text="${leitura.umidadePercentual}"></td>
+
+        <td th:text="${leitura.pesoKg}"></td>
+
+        <td th:text="${#temporals.format(leitura.dataHora, 'dd/MM/yyyy HH:mm:ss')}"></td>
+
+        <td th:text="${leitura.simulada ? 'Simulada' : 'Real'}"></td>
+
+        <td>
+            <a th:href="@{/monitoramento/colmeia/{id}(id=${leitura.colmeia.id})}">
+                Ver colmeia
+            </a>
+        </td>
+    </tr>
+
+    <tr th:if="${#lists.isEmpty(leituras)}">
+        <td colspan="7">Nenhuma leitura cadastrada.</td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
