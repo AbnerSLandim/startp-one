@@ -77,17 +77,27 @@
             font-weight: bold;
             text-decoration: none;
             cursor: pointer;
+            transition: 0.2s;
         }
 
         .botao-principal {
             background: var(--mel);
             color: var(--preto);
+            border: 1px solid var(--dourado);
+        }
+
+        .botao-principal:hover {
+            background: var(--dourado);
         }
 
         .botao-secundario {
             background: var(--branco);
             color: var(--preto);
             border: 1px solid var(--borda);
+        }
+
+        .botao-secundario:hover {
+            background: #FFF1C2;
         }
 
         .painel {
@@ -118,12 +128,14 @@
             background: #FFF6D9;
             text-align: left;
             font-size: 13px;
+            white-space: nowrap;
         }
 
         td {
             padding: 15px 12px;
             border-bottom: 1px solid #F1EDDF;
             font-size: 14px;
+            vertical-align: middle;
         }
 
         tbody tr:hover {
@@ -175,6 +187,10 @@
             font-weight: bold;
         }
 
+        .editar:hover {
+            text-decoration: underline;
+        }
+
         .form-excluir {
             margin: 0;
         }
@@ -185,10 +201,18 @@
             color: #B93838;
         }
 
+        .botao-excluir:hover {
+            background: #F5D0CD;
+        }
+
         .vazio {
             text-align: center;
             padding: 45px 15px;
             color: var(--cinza);
+        }
+
+        .vazio h3 {
+            color: var(--preto);
         }
 
         @media (max-width: 600px) {
@@ -204,6 +228,10 @@
             h1 {
                 font-size: 24px;
             }
+
+            .painel {
+                padding: 16px;
+            }
         }
     </style>
 </head>
@@ -213,15 +241,19 @@
 <div class="container">
 
     <header>
+
         <div>
             <div class="marca">Startup One | Gestão Apícola</div>
+
             <h1>Gerenciamento de Colmeias</h1>
+
             <p class="subtitulo">
                 Acompanhe suas colmeias, espécies e condições de operação.
             </p>
         </div>
 
         <div class="acoes-topo">
+
             <a th:href="@{/}" class="botao botao-secundario">
                 Voltar ao início
             </a>
@@ -230,7 +262,9 @@
                class="botao botao-principal">
                 + Nova colmeia
             </a>
+
         </div>
+
     </header>
 
     <section class="painel">
@@ -238,6 +272,7 @@
         <h2>Colmeias cadastradas</h2>
 
         <div th:if="${#lists.isEmpty(colmeias)}" class="vazio">
+
             <h3>Nenhuma colmeia cadastrada</h3>
 
             <p>
@@ -248,12 +283,14 @@
                class="botao botao-principal">
                 Cadastrar primeira colmeia
             </a>
+
         </div>
 
         <div th:unless="${#lists.isEmpty(colmeias)}"
              class="tabela-container">
 
             <table>
+
                 <thead>
                 <tr>
                     <th>ID</th>
@@ -267,6 +304,7 @@
                 </thead>
 
                 <tbody>
+
                 <tr th:each="colmeia : ${colmeias}">
 
                     <td th:text="${colmeia.id}"></td>
@@ -279,25 +317,48 @@
 
                     <td th:text="${colmeia.tipoAbelha}"></td>
 
-                    <td th:text="${colmeia.dataInstalacao != null
-                        ? #temporals.format(colmeia.dataInstalacao, 'dd/MM/yyyy')
-                        : '-'}">
-                    </td>
-
                     <td>
-                        <span class="status"
-                              th:classappend="${colmeia.status == 'Ativa'
-                                ? ' ativa'
-                                : colmeia.status == 'Inativa'
-                                    ? ' inativa'
-                                    : colmeia.status == 'Em manutenção'
-                                        ? ' manutencao'
-                                        : ' status-desconhecido'}"
-                              th:text="${colmeia.status}">
+
+                        <span th:if="${colmeia.dataInstalacao != null}"
+                              th:text="${#temporals.format(colmeia.dataInstalacao, 'dd/MM/yyyy')}">
                         </span>
+
+                        <span th:if="${colmeia.dataInstalacao == null}">
+                            -
+                        </span>
+
                     </td>
 
                     <td>
+
+                        <th:block th:switch="${colmeia.status}">
+
+                            <span th:case="'Ativa'"
+                                  class="status ativa"
+                                  th:text="${colmeia.status}">
+                            </span>
+
+                            <span th:case="'Inativa'"
+                                  class="status inativa"
+                                  th:text="${colmeia.status}">
+                            </span>
+
+                            <span th:case="'Em manutenção'"
+                                  class="status manutencao"
+                                  th:text="${colmeia.status}">
+                            </span>
+
+                            <span th:case="*"
+                                  class="status status-desconhecido"
+                                  th:text="${colmeia.status}">
+                            </span>
+
+                        </th:block>
+
+                    </td>
+
+                    <td>
+
                         <div class="acoes">
 
                             <a th:href="@{/colmeias/{id}/editar(id=${colmeia.id})}"
@@ -318,10 +379,13 @@
                             </form>
 
                         </div>
+
                     </td>
 
                 </tr>
+
                 </tbody>
+
             </table>
 
         </div>

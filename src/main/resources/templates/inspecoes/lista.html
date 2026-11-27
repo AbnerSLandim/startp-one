@@ -18,7 +18,9 @@
             --borda: #EDE3CA;
         }
 
-        * { box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+        }
 
         body {
             margin: 0;
@@ -75,17 +77,27 @@
             font-weight: bold;
             text-decoration: none;
             cursor: pointer;
+            transition: 0.2s;
         }
 
         .botao-principal {
             background: var(--mel);
             color: var(--preto);
+            border: 1px solid var(--dourado);
+        }
+
+        .botao-principal:hover {
+            background: var(--dourado);
         }
 
         .botao-secundario {
             background: var(--branco);
             color: var(--preto);
             border: 1px solid var(--borda);
+        }
+
+        .botao-secundario:hover {
+            background: #FFF1C2;
         }
 
         .painel {
@@ -129,6 +141,7 @@
             background: #FFF6D9;
             text-align: left;
             font-size: 13px;
+            white-space: nowrap;
         }
 
         td {
@@ -194,6 +207,10 @@
             text-decoration: none;
         }
 
+        .editar:hover {
+            text-decoration: underline;
+        }
+
         .form-excluir {
             margin: 0;
         }
@@ -204,21 +221,37 @@
             color: #B93838;
         }
 
+        .botao-excluir:hover {
+            background: #F5D0CD;
+        }
+
         .vazio {
             text-align: center;
             padding: 45px 15px;
             color: var(--cinza);
         }
 
+        .vazio h3 {
+            color: var(--preto);
+        }
+
         @media (max-width: 600px) {
-            body { padding: 22px 12px; }
+            body {
+                padding: 22px 12px;
+            }
 
             header {
                 align-items: flex-start;
                 flex-direction: column;
             }
 
-            h1 { font-size: 24px; }
+            h1 {
+                font-size: 24px;
+            }
+
+            .painel {
+                padding: 16px;
+            }
         }
     </style>
 </head>
@@ -228,6 +261,7 @@
 <div class="container">
 
     <header>
+
         <div>
             <div class="marca">Startup One | Gestão Apícola</div>
 
@@ -239,6 +273,7 @@
         </div>
 
         <div class="acoes-topo">
+
             <a th:href="@{/}" class="botao botao-secundario">
                 Voltar ao início
             </a>
@@ -247,17 +282,21 @@
                class="botao botao-principal">
                 + Registrar inspeção
             </a>
+
         </div>
+
     </header>
 
     <section class="painel">
 
         <div th:if="${colmeia != null}" class="historico">
+
             <strong>Histórico individual</strong>
 
             <span th:text="'Exibindo inspeções da colmeia ' + ${colmeia.identificacao}">
                 Colmeia
             </span>
+
         </div>
 
         <h2 th:if="${colmeia != null}">
@@ -269,6 +308,7 @@
         </h2>
 
         <div th:if="${#lists.isEmpty(inspecoes)}" class="vazio">
+
             <h3>Nenhuma inspeção cadastrada</h3>
 
             <p>
@@ -279,12 +319,14 @@
                class="botao botao-principal">
                 Registrar primeira inspeção
             </a>
+
         </div>
 
         <div th:unless="${#lists.isEmpty(inspecoes)}"
              class="tabela-container">
 
             <table>
+
                 <thead>
                 <tr>
                     <th>ID</th>
@@ -301,6 +343,7 @@
                 </thead>
 
                 <tbody>
+
                 <tr th:each="inspecao : ${inspecoes}">
 
                     <td th:text="${inspecao.id}"></td>
@@ -323,16 +366,31 @@
                     <td th:text="${inspecao.disponibilidadeAlimento}"></td>
 
                     <td>
-                        <span class="avaliacao"
-                              th:classappend="${inspecao.avaliacaoGeral == 'Boa'
-                                ? ' boa'
-                                : inspecao.avaliacaoGeral == 'Atenção'
-                                    ? ' atencao'
-                                    : inspecao.avaliacaoGeral == 'Crítica'
-                                        ? ' critica'
-                                        : ' avaliacao-desconhecida'}"
-                              th:text="${inspecao.avaliacaoGeral}">
-                        </span>
+
+                        <th:block th:switch="${inspecao.avaliacaoGeral}">
+
+                            <span th:case="'Boa'"
+                                  class="avaliacao boa"
+                                  th:text="${inspecao.avaliacaoGeral}">
+                            </span>
+
+                            <span th:case="'Atenção'"
+                                  class="avaliacao atencao"
+                                  th:text="${inspecao.avaliacaoGeral}">
+                            </span>
+
+                            <span th:case="'Crítica'"
+                                  class="avaliacao critica"
+                                  th:text="${inspecao.avaliacaoGeral}">
+                            </span>
+
+                            <span th:case="*"
+                                  class="avaliacao avaliacao-desconhecida"
+                                  th:text="${inspecao.avaliacaoGeral}">
+                            </span>
+
+                        </th:block>
+
                     </td>
 
                     <td class="observacoes"
@@ -343,6 +401,7 @@
                     </td>
 
                     <td>
+
                         <div class="acoes">
 
                             <a th:href="@{/inspecoes/{id}/editar(id=${inspecao.id})}"
@@ -363,10 +422,13 @@
                             </form>
 
                         </div>
+
                     </td>
 
                 </tr>
+
                 </tbody>
+
             </table>
 
         </div>
