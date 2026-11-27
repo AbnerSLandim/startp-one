@@ -8,26 +8,36 @@
     <title>Central de Alertas - Startup One</title>
 
     <style>
+        :root {
+            --mel: #F2C230;
+            --dourado: #E0AF16;
+            --preto: #292313;
+            --creme: #FFF9E8;
+            --branco: #FFFFFF;
+            --cinza: #77716A;
+            --borda: #EDE3CA;
+            --vermelho: #C53030;
+            --vermelho-claro: #FCE8E8;
+            --verde: #39804C;
+            --verde-claro: #E7F4E9;
+            --amarelo-claro: #FFF1C2;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             font-family: Arial, sans-serif;
-            background: #FFF9E8;
+            background: var(--creme);
             margin: 0;
             padding: 30px;
-            color: #292313;
+            color: var(--preto);
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1250px;
             margin: auto;
-            background: #FFFFFF;
-            padding: 25px;
-            border-radius: 12px;
-            border: 1px solid #F0D98A;
-            box-shadow: 0 3px 10px rgba(60, 45, 10, 0.08);
-        }
-
-        h1 {
-            color: #9A6B00;
         }
 
         .topo {
@@ -35,109 +45,276 @@
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 15px;
+            gap: 20px;
+            margin-bottom: 25px;
         }
 
-        .filtros {
-            margin: 20px 0;
+        .marca {
             display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
         }
 
-        a, button {
-            padding: 9px 14px;
-            border: none;
-            border-radius: 6px;
-            text-decoration: none;
-            cursor: pointer;
+        .icone {
+            background: var(--mel);
+            width: 55px;
+            height: 55px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 27px;
+            color: var(--preto);
+        }
+
+        .subtitulo {
+            color: var(--cinza);
+            margin: 7px 0 0;
             font-size: 14px;
         }
 
         .botao {
-            background: #F2C230;
-            color: #292313;
+            display: inline-block;
+            padding: 11px 17px;
+            border-radius: 8px;
+            border: 1px solid var(--dourado);
+            background: var(--mel);
+            color: var(--preto);
             font-weight: bold;
-            border: 1px solid #D6A91B;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.2s;
         }
 
         .botao:hover {
-            background: #E0AF16;
+            background: var(--dourado);
         }
 
         .secundario {
-            background: #FFF1C2;
-            color: #624900;
-            border: 1px solid #E9D18A;
+            display: inline-block;
+            padding: 11px 17px;
+            border-radius: 8px;
+            border: 1px solid var(--borda);
+            background: var(--branco);
+            color: var(--preto);
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.2s;
         }
 
         .secundario:hover {
-            background: #F8E5A6;
+            background: var(--amarelo-claro);
+        }
+
+        .painel {
+            background: var(--branco);
+            border: 1px solid var(--borda);
+            border-radius: 14px;
+            padding: 25px;
+            box-shadow: 0 4px 14px rgba(60, 45, 10, 0.05);
+        }
+
+        .painel-topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            margin: 0;
+            font-size: 19px;
+        }
+
+        .filtros {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+        }
+
+        .filtro {
+            display: inline-block;
+            padding: 9px 15px;
+            border-radius: 20px;
+            border: 1px solid var(--borda);
+            background: var(--branco);
+            color: var(--cinza);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .filtro:hover,
+        .filtro.ativo {
+            background: var(--mel);
+            color: var(--preto);
+            border-color: var(--dourado);
+        }
+
+        .tabela-container {
+            width: 100%;
+            overflow-x: auto;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 15px;
-        }
-
-        th, td {
-            padding: 13px 10px;
-            text-align: left;
-            border-bottom: 1px solid #F0E5C5;
+            min-width: 1000px;
         }
 
         th {
-            background: #FFF1C2;
+            background: var(--amarelo-claro);
             color: #624900;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            padding: 15px 12px;
+            text-align: left;
+            white-space: nowrap;
         }
 
-        tr:hover {
+        td {
+            padding: 15px 12px;
+            border-bottom: 1px solid var(--borda);
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        tbody tr:hover {
             background: #FFFCF2;
         }
 
-        .alto {
-            color: #C53030;
+        .data {
+            white-space: nowrap;
+            color: var(--cinza);
+        }
+
+        .identificacao {
             font-weight: bold;
+            color: var(--preto);
+        }
+
+        .tipo {
+            display: inline-block;
+            background: #F3F0E8;
+            color: #625B4D;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .alto {
+            background: var(--vermelho-claro);
+            color: var(--vermelho);
         }
 
         .medio {
-            color: #A36B00;
-            font-weight: bold;
+            background: var(--amarelo-claro);
+            color: #916000;
         }
 
         .pendente {
-            color: #C53030;
-            font-weight: bold;
+            background: var(--vermelho-claro);
+            color: var(--vermelho);
         }
 
         .resolvido {
-            color: #39804C;
+            background: var(--verde-claro);
+            color: var(--verde);
+        }
+
+        .mensagem {
+            max-width: 280px;
+            line-height: 1.5;
+        }
+
+        .botao-resolver {
+            background: var(--mel);
+            color: var(--preto);
+            border: 1px solid var(--dourado);
+            border-radius: 7px;
+            padding: 8px 12px;
             font-weight: bold;
+            cursor: pointer;
+            font-size: 12px;
+            transition: 0.2s;
+        }
+
+        .botao-resolver:hover {
+            background: var(--dourado);
+        }
+
+        .concluido {
+            color: var(--verde);
+            font-weight: bold;
+            font-size: 12px;
         }
 
         .mensagem-vazia {
-            padding: 25px;
             text-align: center;
-            color: #756B52;
+            padding: 55px 20px;
+            color: var(--cinza);
+        }
+
+        .mensagem-vazia strong {
+            display: block;
+            font-size: 17px;
+            color: var(--preto);
+            margin-bottom: 8px;
+        }
+
+        .rodape {
+            text-align: center;
+            color: var(--cinza);
+            font-size: 12px;
+            margin-top: 20px;
         }
 
         form {
             display: inline;
         }
 
-        @media (max-width: 800px) {
+        @media (max-width: 700px) {
             body {
-                padding: 10px;
-            }
-
-            .container {
                 padding: 15px;
-                overflow-x: auto;
             }
 
-            table {
-                min-width: 850px;
+            .painel {
+                padding: 15px;
+            }
+
+            .topo {
+                align-items: flex-start;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            .painel-topo {
+                align-items: flex-start;
+                flex-direction: column;
             }
         }
     </style>
@@ -147,103 +324,147 @@
 
 <div class="container">
 
-    <div class="topo">
-        <div>
-            <h1>🐝 Central de Alertas</h1>
-            <p>Acompanhe as ocorrências identificadas nas colmeias.</p>
+    <header class="topo">
+
+        <div class="marca">
+            <div class="icone">🐝</div>
+
+            <div>
+                <h1>Central de Alertas</h1>
+                <p class="subtitulo">
+                    Acompanhe as ocorrências identificadas nas colmeias.
+                </p>
+            </div>
         </div>
 
         <a th:href="@{/}" class="secundario">
-            Voltar ao início
-        </a>
-    </div>
-
-    <div class="filtros">
-
-        <a th:href="@{/alertas}" class="botao">
-            Todos
+            ← Voltar ao início
         </a>
 
-        <a th:href="@{/alertas(status='PENDENTE')}"
-           class="secundario">
-            Pendentes
-        </a>
+    </header>
 
-        <a th:href="@{/alertas(status='RESOLVIDO')}"
-           class="secundario">
-            Resolvidos
-        </a>
+    <main class="painel">
 
-    </div>
+        <div class="painel-topo">
 
-    <table>
+            <h2>Ocorrências do monitoramento</h2>
 
-        <thead>
-        <tr>
-            <th>Data e hora</th>
-            <th>Colmeia</th>
-            <th>Apiário</th>
-            <th>Tipo</th>
-            <th>Severidade</th>
-            <th>Mensagem</th>
-            <th>Status</th>
-            <th>Ação</th>
-        </tr>
-        </thead>
+            <div class="filtros">
 
-        <tbody>
+                <a th:href="@{/alertas}"
+                   class="filtro ativo">
+                    Todos
+                </a>
 
-        <tr th:each="alerta : ${alertas}">
+                <a th:href="@{/alertas(status='PENDENTE')}"
+                   class="filtro">
+                    Pendentes
+                </a>
 
-            <td th:text="${#temporals.format(alerta.dataHora, 'dd/MM/yyyy HH:mm')}"></td>
+                <a th:href="@{/alertas(status='RESOLVIDO')}"
+                   class="filtro">
+                    Resolvidos
+                </a>
 
-            <td th:text="${alerta.leituraSensor.colmeia.identificacao}"></td>
+            </div>
 
-            <td th:text="${alerta.leituraSensor.colmeia.apiario.nome}"></td>
+        </div>
 
-            <td th:text="${alerta.tipo}"></td>
+        <div class="tabela-container">
 
-            <td>
-                <span th:text="${alerta.severidade}"
-                      th:class="${alerta.severidade == 'ALTO' ? 'alto' : 'medio'}">
-                </span>
-            </td>
+            <table>
 
-            <td th:text="${alerta.mensagem}"></td>
+                <thead>
+                <tr>
+                    <th>Data e hora</th>
+                    <th>Colmeia</th>
+                    <th>Apiário</th>
+                    <th>Tipo</th>
+                    <th>Severidade</th>
+                    <th>Mensagem</th>
+                    <th>Status</th>
+                    <th>Ação</th>
+                </tr>
+                </thead>
 
-            <td>
-                <span th:text="${alerta.status}"
-                      th:class="${alerta.status == 'PENDENTE' ? 'pendente' : 'resolvido'}">
-                </span>
-            </td>
+                <tbody>
 
-            <td>
-                <form th:if="${alerta.status == 'PENDENTE'}"
-                      th:action="@{/alertas/{id}/resolver(id=${alerta.id})}"
-                      method="post">
+                <tr th:each="alerta : ${alertas}">
 
-                    <button type="submit" class="botao">
-                        Resolver
-                    </button>
+                    <td class="data"
+                        th:text="${#temporals.format(alerta.dataHora, 'dd/MM/yyyy HH:mm')}">
+                    </td>
 
-                </form>
+                    <td class="identificacao"
+                        th:text="${alerta.leituraSensor.colmeia.identificacao}">
+                    </td>
 
-                <span th:if="${alerta.status == 'RESOLVIDO'}">
-                    Concluído
-                </span>
-            </td>
+                    <td th:text="${alerta.leituraSensor.colmeia.apiario.nome}">
+                    </td>
 
-        </tr>
+                    <td>
+                        <span class="tipo"
+                              th:text="${alerta.tipo}">
+                        </span>
+                    </td>
 
-        <tr th:if="${#lists.isEmpty(alertas)}">
-            <td colspan="8" class="mensagem-vazia">
-                Nenhum alerta encontrado.
-            </td>
-        </tr>
+                    <td>
+                        <span class="badge"
+                              th:text="${alerta.severidade}"
+                              th:classappend="${alerta.severidade == 'ALTO' ? ' alto' : ' medio'}">
+                        </span>
+                    </td>
 
-        </tbody>
+                    <td class="mensagem"
+                        th:text="${alerta.mensagem}">
+                    </td>
 
-    </table>
+                    <td>
+                        <span class="badge"
+                              th:text="${alerta.status}"
+                              th:classappend="${alerta.status == 'PENDENTE' ? ' pendente' : ' resolvido'}">
+                        </span>
+                    </td>
+
+                    <td>
+
+                        <form th:if="${alerta.status == 'PENDENTE'}"
+                              th:action="@{/alertas/{id}/resolver(id=${alerta.id})}"
+                              method="post">
+
+                            <button type="submit" class="botao-resolver">
+                                Resolver
+                            </button>
+
+                        </form>
+
+                        <span th:if="${alerta.status == 'RESOLVIDO'}"
+                              class="concluido">
+                            ✓ Concluído
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(alertas)}">
+                    <td colspan="8" class="mensagem-vazia">
+                        <strong>🐝 Nenhum alerta encontrado</strong>
+                        Não existem ocorrências para o filtro selecionado.
+                    </td>
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+    <footer class="rodape">
+        Startup One — Gestão e monitoramento inteligente de apiários
+    </footer>
 
 </div>
 

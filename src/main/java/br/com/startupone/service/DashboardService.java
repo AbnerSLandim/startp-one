@@ -1,12 +1,16 @@
 
 package br.com.startupone.service;
 
+import br.com.startupone.model.Colmeia;
+import br.com.startupone.model.LeituraSensor;
 import br.com.startupone.repository.ApiarioRepository;
+import br.com.startupone.repository.AlertaRepository;
 import br.com.startupone.repository.ColmeiaRepository;
 import br.com.startupone.repository.InspecaoRepository;
 import br.com.startupone.repository.LeituraSensorRepository;
-import br.com.startupone.repository.AlertaRepository;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class DashboardService {
@@ -53,5 +57,20 @@ public class DashboardService {
 
     public long contarAlertasResolvidos() {
         return alertaRepository.countByStatus("RESOLVIDO");
+    }
+
+    public List<Colmeia> listarColmeias() {
+        return colmeiaRepository.findAll();
+    }
+
+    public List<LeituraSensor> buscarLeiturasRecentes(Long colmeiaId) {
+
+        if (colmeiaId == null) {
+            return leituraSensorRepository
+                    .findTop20ByOrderByDataHoraDesc();
+        }
+
+        return leituraSensorRepository
+                .findTop20ByColmeia_IdOrderByDataHoraDesc(colmeiaId);
     }
 }

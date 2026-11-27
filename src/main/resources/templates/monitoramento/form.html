@@ -3,83 +3,280 @@
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Nova leitura - Startup One</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nova leitura | Startup One</title>
+
+    <style>
+        :root {
+            --mel: #F2C230;
+            --dourado: #E0AF16;
+            --preto: #292313;
+            --creme: #FFF9E8;
+            --branco: #FFFFFF;
+            --cinza: #77716A;
+            --borda: #EDE3CA;
+            --vermelho: #B93838;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            background: var(--creme);
+            color: var(--preto);
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 680px;
+            margin: auto;
+        }
+
+        .marca {
+            color: var(--dourado);
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: 29px;
+            margin: 10px 0;
+        }
+
+        .subtitulo {
+            color: var(--cinza);
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .aviso {
+            padding: 15px 18px;
+            margin-bottom: 20px;
+            background: #FFF1C2;
+            border: 1px solid #F1D77D;
+            border-radius: 10px;
+            color: #6E5714;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .painel {
+            background: var(--branco);
+            padding: 30px;
+            border: 1px solid var(--borda);
+            border-radius: 16px;
+            box-shadow: 0 4px 18px rgba(41, 35, 19, 0.05);
+        }
+
+        .campo {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid var(--borda);
+            border-radius: 9px;
+            font-size: 15px;
+            color: var(--preto);
+            background: #FFFEFB;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--dourado);
+            box-shadow: 0 0 0 3px rgba(224, 175, 22, 0.15);
+        }
+
+        .unidade {
+            display: block;
+            margin-top: 7px;
+            color: var(--cinza);
+            font-size: 12px;
+        }
+
+        .erro {
+            display: block;
+            margin-top: 7px;
+            color: var(--vermelho);
+            font-size: 13px;
+        }
+
+        .botoes {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .botao {
+            padding: 13px 20px;
+            border: none;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .botao-principal {
+            background: var(--mel);
+            color: var(--preto);
+        }
+
+        .botao-secundario {
+            background: #F3F0E8;
+            color: var(--preto);
+        }
+
+        @media (max-width: 500px) {
+            body { padding: 25px 12px; }
+
+            .painel { padding: 22px; }
+
+            .botoes { flex-direction: column; }
+        }
+    </style>
 </head>
+
 <body>
 
-<h1>Registrar leitura de monitoramento</h1>
+<div class="container">
 
-<p>
-    Nesta versão, os dados registrados manualmente também serão
-    identificados como simulados.
-</p>
+    <div class="marca">Startup One | Gestão Apícola</div>
 
-<form th:action="@{/monitoramento/salvar}"
-      th:object="${leitura}"
-      method="post">
+    <h1>Registrar leitura de monitoramento</h1>
 
-    <div>
-        <label for="colmeia">Colmeia:</label>
+    <p class="subtitulo">
+        Informe os indicadores observados na colmeia.
+    </p>
 
-        <select id="colmeia" th:field="*{colmeia.id}" required>
-            <option value="">Selecione uma colmeia</option>
-
-            <option th:each="colmeia : ${colmeias}"
-                    th:value="${colmeia.id}"
-                    th:text="${colmeia.identificacao}">
-            </option>
-        </select>
-
-        <p th:if="${#fields.hasErrors('colmeia')}"
-           th:errors="*{colmeia}"></p>
+    <div class="aviso">
+        <strong>Importante:</strong>
+        este registro será identificado como leitura simulada.
+        O sistema não está conectado a sensores físicos.
     </div>
 
-    <div>
-        <label for="temperaturaCelsius">Temperatura (°C):</label>
-        <input type="number"
-               id="temperaturaCelsius"
-               th:field="*{temperaturaCelsius}"
-               step="0.01"
-               required>
+    <section class="painel">
 
-        <p th:if="${#fields.hasErrors('temperaturaCelsius')}"
-           th:errors="*{temperaturaCelsius}"></p>
-    </div>
+        <form th:action="@{/monitoramento/salvar}"
+              th:object="${leitura}"
+              method="post">
 
-    <div>
-        <label for="umidadePercentual">Umidade (%):</label>
-        <input type="number"
-               id="umidadePercentual"
-               th:field="*{umidadePercentual}"
-               min="0"
-               max="100"
-               step="0.01"
-               required>
+            <div class="campo">
+                <label for="colmeia">Colmeia</label>
 
-        <p th:if="${#fields.hasErrors('umidadePercentual')}"
-           th:errors="*{umidadePercentual}"></p>
-    </div>
+                <select id="colmeia" th:field="*{colmeia.id}" required>
+                    <option value="">Selecione uma colmeia</option>
 
-    <div>
-        <label for="pesoKg">Peso (kg):</label>
-        <input type="number"
-               id="pesoKg"
-               th:field="*{pesoKg}"
-               min="0"
-               step="0.01"
-               required>
+                    <option th:each="colmeia : ${colmeias}"
+                            th:value="${colmeia.id}"
+                            th:text="${colmeia.identificacao}">
+                    </option>
+                </select>
 
-        <p th:if="${#fields.hasErrors('pesoKg')}"
-           th:errors="*{pesoKg}"></p>
-    </div>
+                <span class="erro"
+                      th:if="${#fields.hasErrors('colmeia')}"
+                      th:errors="*{colmeia}">
+                </span>
+            </div>
 
-    <br>
+            <div class="campo">
+                <label for="temperaturaCelsius">Temperatura</label>
 
-    <button type="submit">Salvar leitura</button>
+                <input type="number"
+                       id="temperaturaCelsius"
+                       th:field="*{temperaturaCelsius}"
+                       min="-10"
+                       max="100"
+                       step="0.01"
+                       placeholder="Ex.: 34.50"
+                       required>
 
-    <a th:href="@{/monitoramento}">Cancelar</a>
+                <span class="unidade">
+                    Informe a temperatura em graus Celsius (°C).
+                </span>
 
-</form>
+                <span class="erro"
+                      th:if="${#fields.hasErrors('temperaturaCelsius')}"
+                      th:errors="*{temperaturaCelsius}">
+                </span>
+            </div>
+
+            <div class="campo">
+                <label for="umidadePercentual">Umidade</label>
+
+                <input type="number"
+                       id="umidadePercentual"
+                       th:field="*{umidadePercentual}"
+                       min="0"
+                       max="100"
+                       step="0.01"
+                       placeholder="Ex.: 65.00"
+                       required>
+
+                <span class="unidade">
+                    Informe a umidade percentual (0 a 100%).
+                </span>
+
+                <span class="erro"
+                      th:if="${#fields.hasErrors('umidadePercentual')}"
+                      th:errors="*{umidadePercentual}">
+                </span>
+            </div>
+
+            <div class="campo">
+                <label for="pesoKg">Peso da colmeia</label>
+
+                <input type="number"
+                       id="pesoKg"
+                       th:field="*{pesoKg}"
+                       min="0"
+                       step="0.01"
+                       placeholder="Ex.: 28.50"
+                       required>
+
+                <span class="unidade">
+                    Informe o peso em quilogramas (kg).
+                </span>
+
+                <span class="erro"
+                      th:if="${#fields.hasErrors('pesoKg')}"
+                      th:errors="*{pesoKg}">
+                </span>
+            </div>
+
+            <div class="botoes">
+
+                <button type="submit"
+                        class="botao botao-principal">
+                    Salvar leitura
+                </button>
+
+                <a th:href="@{/monitoramento}"
+                   class="botao botao-secundario">
+                    Cancelar
+                </a>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
 
 </body>
 </html>

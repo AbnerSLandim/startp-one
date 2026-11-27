@@ -4,137 +4,338 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Cadastro de Inspeção | Startup One</title>
+
+    <style>
+        :root {
+            --mel: #F2C230;
+            --dourado: #E0AF16;
+            --preto: #292313;
+            --creme: #FFF9E8;
+            --branco: #FFFFFF;
+            --cinza: #77716A;
+            --borda: #EDE3CA;
+            --vermelho: #B93838;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            background: var(--creme);
+            color: var(--preto);
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 760px;
+            margin: auto;
+        }
+
+        .marca {
+            color: var(--dourado);
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: 29px;
+            margin: 10px 0;
+        }
+
+        .subtitulo {
+            color: var(--cinza);
+            margin-bottom: 28px;
+        }
+
+        .painel {
+            background: var(--branco);
+            padding: 30px;
+            border: 1px solid var(--borda);
+            border-radius: 16px;
+            box-shadow: 0 4px 18px rgba(41, 35, 19, 0.05);
+        }
+
+        .secao {
+            margin-bottom: 27px;
+        }
+
+        .secao h2 {
+            font-size: 17px;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--borda);
+        }
+
+        .campo {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid var(--borda);
+            border-radius: 9px;
+            font-size: 15px;
+            color: var(--preto);
+            background: #FFFEFB;
+            outline: none;
+            font-family: Arial, sans-serif;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+            line-height: 1.5;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--dourado);
+            box-shadow: 0 0 0 3px rgba(224, 175, 22, 0.15);
+        }
+
+        .erro {
+            display: block;
+            margin-top: 7px;
+            color: var(--vermelho);
+            font-size: 13px;
+        }
+
+        .dica {
+            display: block;
+            margin-top: 7px;
+            color: var(--cinza);
+            font-size: 12px;
+        }
+
+        .botoes {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .botao {
+            padding: 13px 20px;
+            border: none;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .botao-principal {
+            background: var(--mel);
+            color: var(--preto);
+        }
+
+        .botao-secundario {
+            background: #F3F0E8;
+            color: var(--preto);
+        }
+
+        @media (max-width: 500px) {
+            body { padding: 25px 12px; }
+
+            .painel { padding: 22px; }
+
+            .botoes { flex-direction: column; }
+        }
+    </style>
 </head>
+
 <body>
 
-<h1 th:text="${inspecao.id == null ? 'Registrar Inspeção' : 'Editar Inspeção'}">
-    Registrar Inspeção
-</h1>
+<div class="container">
 
-<form th:action="@{/inspecoes/salvar}"
-      th:object="${inspecao}"
-      method="post">
+    <div class="marca">Startup One | Gestão Apícola</div>
 
-    <input type="hidden" th:field="*{id}">
+    <h1 th:text="${inspecao.id == null ? 'Registrar Inspeção' : 'Editar Inspeção'}">
+        Registrar Inspeção
+    </h1>
 
-    <div>
-        <label for="colmeia">Colmeia:</label>
+    <p class="subtitulo">
+        Registre as condições da colmeia e acompanhe sua evolução.
+    </p>
 
-        <select id="colmeia" th:field="*{colmeia.id}">
-            <option value="">Selecione uma colmeia</option>
+    <section class="painel">
 
-            <option th:each="colmeia : ${colmeias}"
-                    th:value="${colmeia.id}"
-                    th:text="${colmeia.identificacao + ' - ' + colmeia.apiario.nome}">
-            </option>
-        </select>
+        <form th:action="@{/inspecoes/salvar}"
+              th:object="${inspecao}"
+              method="post">
 
-        <span th:if="${#fields.hasErrors('colmeia')}"
-              th:errors="*{colmeia}"></span>
-    </div>
+            <input type="hidden" th:field="*{id}">
 
-    <br>
+            <div class="secao">
 
-    <div>
-        <label for="dataInspecao">Data da inspeção:</label>
+                <h2>Identificação da inspeção</h2>
 
-        <input type="date"
-               id="dataInspecao"
-               th:field="*{dataInspecao}">
+                <div class="campo">
+                    <label for="colmeia">Colmeia</label>
 
-        <span th:if="${#fields.hasErrors('dataInspecao')}"
-              th:errors="*{dataInspecao}"></span>
-    </div>
+                    <select id="colmeia" th:field="*{colmeia.id}">
+                        <option value="">Selecione uma colmeia</option>
 
-    <br>
+                        <option th:each="colmeia : ${colmeias}"
+                                th:value="${colmeia.id}"
+                                th:text="${colmeia.identificacao + ' - ' + colmeia.apiario.nome}">
+                        </option>
+                    </select>
 
-    <div>
-        <label for="quadrosOcupados">Quadros ocupados:</label>
+                    <span class="erro"
+                          th:if="${#fields.hasErrors('colmeia')}"
+                          th:errors="*{colmeia}">
+                    </span>
+                </div>
 
-        <input type="number"
-               id="quadrosOcupados"
-               min="0"
-               max="30"
-               th:field="*{quadrosOcupados}">
+                <div class="campo">
+                    <label for="dataInspecao">Data da inspeção</label>
 
-        <span th:if="${#fields.hasErrors('quadrosOcupados')}"
-              th:errors="*{quadrosOcupados}"></span>
-    </div>
+                    <input type="date"
+                           id="dataInspecao"
+                           th:field="*{dataInspecao}">
 
-    <br>
+                    <span class="erro"
+                          th:if="${#fields.hasErrors('dataInspecao')}"
+                          th:errors="*{dataInspecao}">
+                    </span>
+                </div>
 
-    <div>
-        <label for="condicaoRainha">Condição da rainha:</label>
+            </div>
 
-        <select id="condicaoRainha" th:field="*{condicaoRainha}">
-            <option value="">Selecione</option>
-            <option value="Presente e ativa">Presente e ativa</option>
-            <option value="Presente, pouca postura">Presente, pouca postura</option>
-            <option value="Não localizada">Não localizada</option>
-        </select>
+            <div class="secao">
 
-        <span th:if="${#fields.hasErrors('condicaoRainha')}"
-              th:errors="*{condicaoRainha}"></span>
-    </div>
+                <h2>Condições da colmeia</h2>
 
-    <br>
+                <div class="campo">
+                    <label for="quadrosOcupados">Quadros ocupados</label>
 
-    <div>
-        <label for="disponibilidadeAlimento">
-            Disponibilidade de alimento:
-        </label>
+                    <input type="number"
+                           id="quadrosOcupados"
+                           min="0"
+                           max="30"
+                           th:field="*{quadrosOcupados}"
+                           placeholder="Ex.: 8">
 
-        <select id="disponibilidadeAlimento"
-                th:field="*{disponibilidadeAlimento}">
-            <option value="">Selecione</option>
-            <option value="Adequada">Adequada</option>
-            <option value="Baixa">Baixa</option>
-            <option value="Insuficiente">Insuficiente</option>
-        </select>
+                    <span class="dica">
+                        Informe a quantidade de quadros ocupados (0 a 30).
+                    </span>
 
-        <span th:if="${#fields.hasErrors('disponibilidadeAlimento')}"
-              th:errors="*{disponibilidadeAlimento}"></span>
-    </div>
+                    <span class="erro"
+                          th:if="${#fields.hasErrors('quadrosOcupados')}"
+                          th:errors="*{quadrosOcupados}">
+                    </span>
+                </div>
 
-    <br>
+                <div class="campo">
+                    <label for="condicaoRainha">Condição da rainha</label>
 
-    <div>
-        <label for="avaliacaoGeral">Avaliação geral:</label>
+                    <select id="condicaoRainha" th:field="*{condicaoRainha}">
+                        <option value="">Selecione</option>
+                        <option value="Presente e ativa">Presente e ativa</option>
+                        <option value="Presente, pouca postura">Presente, pouca postura</option>
+                        <option value="Não localizada">Não localizada</option>
+                    </select>
 
-        <select id="avaliacaoGeral" th:field="*{avaliacaoGeral}">
-            <option value="">Selecione</option>
-            <option value="Boa">Boa</option>
-            <option value="Atenção">Atenção</option>
-            <option value="Crítica">Crítica</option>
-        </select>
+                    <span class="erro"
+                          th:if="${#fields.hasErrors('condicaoRainha')}"
+                          th:errors="*{condicaoRainha}">
+                    </span>
+                </div>
 
-        <span th:if="${#fields.hasErrors('avaliacaoGeral')}"
-              th:errors="*{avaliacaoGeral}"></span>
-    </div>
+                <div class="campo">
+                    <label for="disponibilidadeAlimento">
+                        Disponibilidade de alimento
+                    </label>
 
-    <br>
+                    <select id="disponibilidadeAlimento"
+                            th:field="*{disponibilidadeAlimento}">
+                        <option value="">Selecione</option>
+                        <option value="Adequada">Adequada</option>
+                        <option value="Baixa">Baixa</option>
+                        <option value="Insuficiente">Insuficiente</option>
+                    </select>
 
-    <div>
-        <label for="observacoes">Observações:</label>
+                    <span class="erro"
+                          th:if="${#fields.hasErrors('disponibilidadeAlimento')}"
+                          th:errors="*{disponibilidadeAlimento}">
+                    </span>
+                </div>
 
-        <textarea id="observacoes"
-                  rows="5"
-                  cols="40"
-                  th:field="*{observacoes}">
-            </textarea>
+            </div>
 
-        <span th:if="${#fields.hasErrors('observacoes')}"
-              th:errors="*{observacoes}"></span>
-    </div>
+            <div class="secao">
 
-    <br>
+                <h2>Avaliação e observações</h2>
 
-    <button type="submit">Salvar inspeção</button>
+                <div class="campo">
+                    <label for="avaliacaoGeral">Avaliação geral</label>
 
-    <a th:href="@{/inspecoes}">Cancelar</a>
+                    <select id="avaliacaoGeral" th:field="*{avaliacaoGeral}">
+                        <option value="">Selecione</option>
+                        <option value="Boa">Boa</option>
+                        <option value="Atenção">Atenção</option>
+                        <option value="Crítica">Crítica</option>
+                    </select>
 
-</form>
+                    <span class="erro"
+                          th:if="${#fields.hasErrors('avaliacaoGeral')}"
+                          th:errors="*{avaliacaoGeral}">
+                    </span>
+                </div>
+
+                <div class="campo">
+                    <label for="observacoes">Observações</label>
+
+                    <textarea id="observacoes"
+                              rows="5"
+                              th:field="*{observacoes}"
+                              placeholder="Descreva as condições observadas durante a inspeção..."></textarea>
+
+                    <span class="erro"
+                          th:if="${#fields.hasErrors('observacoes')}"
+                          th:errors="*{observacoes}">
+                    </span>
+                </div>
+
+            </div>
+
+            <div class="botoes">
+
+                <button type="submit"
+                        class="botao botao-principal">
+                    Salvar inspeção
+                </button>
+
+                <a th:href="@{/inspecoes}"
+                   class="botao botao-secundario">
+                    Cancelar
+                </a>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
 
 </body>
 </html>

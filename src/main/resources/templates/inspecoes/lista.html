@@ -4,83 +4,376 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Inspeções | Startup One</title>
+
+    <style>
+        :root {
+            --mel: #F2C230;
+            --dourado: #E0AF16;
+            --preto: #292313;
+            --creme: #FFF9E8;
+            --branco: #FFFFFF;
+            --cinza: #77716A;
+            --borda: #EDE3CA;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 35px 20px;
+            background: var(--creme);
+            color: var(--preto);
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 1350px;
+            margin: auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .marca {
+            color: var(--dourado);
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: 30px;
+            margin: 8px 0;
+        }
+
+        .subtitulo {
+            color: var(--cinza);
+            margin: 0;
+        }
+
+        .acoes-topo {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .botao {
+            display: inline-block;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .botao-principal {
+            background: var(--mel);
+            color: var(--preto);
+        }
+
+        .botao-secundario {
+            background: var(--branco);
+            color: var(--preto);
+            border: 1px solid var(--borda);
+        }
+
+        .painel {
+            padding: 25px;
+            background: var(--branco);
+            border: 1px solid var(--borda);
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(41, 35, 19, 0.04);
+        }
+
+        .painel h2 {
+            margin-top: 0;
+            font-size: 20px;
+        }
+
+        .historico {
+            margin-bottom: 20px;
+            padding: 16px 18px;
+            background: #FFF6D9;
+            border-left: 4px solid var(--dourado);
+            border-radius: 8px;
+        }
+
+        .historico strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .tabela-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1150px;
+            border-collapse: collapse;
+        }
+
+        th {
+            padding: 14px 12px;
+            background: #FFF6D9;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #F1EDDF;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        tbody tr:hover {
+            background: #FFFCF3;
+        }
+
+        .colmeia {
+            font-weight: bold;
+        }
+
+        .avaliacao {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .boa {
+            background: #E3F5E8;
+            color: #23713C;
+        }
+
+        .atencao {
+            background: #FFF1C2;
+            color: #806000;
+        }
+
+        .critica {
+            background: #FCE8E6;
+            color: #B93838;
+        }
+
+        .avaliacao-desconhecida {
+            background: #EEEEEE;
+            color: #555555;
+        }
+
+        .observacoes {
+            max-width: 220px;
+            color: var(--cinza);
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .acoes {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .editar {
+            color: #806000;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .form-excluir {
+            margin: 0;
+        }
+
+        .botao-excluir {
+            padding: 8px 12px;
+            background: #FCE8E6;
+            color: #B93838;
+        }
+
+        .vazio {
+            text-align: center;
+            padding: 45px 15px;
+            color: var(--cinza);
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 22px 12px; }
+
+            header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            h1 { font-size: 24px; }
+        }
+    </style>
 </head>
+
 <body>
 
-<h1>Gerenciamento de Inspeções</h1>
+<div class="container">
 
-<a th:href="@{/}">Voltar ao início</a>
-<a th:href="@{/inspecoes/novo}">Registrar inspeção</a>
+    <header>
+        <div>
+            <div class="marca">Startup One | Gestão Apícola</div>
 
-<hr>
+            <h1>Gerenciamento de Inspeções</h1>
 
-<h2 th:if="${colmeia != null}"
-    th:text="'Histórico da colmeia ' + ${colmeia.identificacao}">
-    Histórico da colmeia
-</h2>
+            <p class="subtitulo">
+                Acompanhe as condições e o histórico de suas colmeias.
+            </p>
+        </div>
 
-<h2 th:if="${colmeia == null}">
-    Todas as inspeções
-</h2>
-
-<p th:if="${#lists.isEmpty(inspecoes)}">
-    Nenhuma inspeção cadastrada.
-</p>
-
-<table th:if="${not #lists.isEmpty(inspecoes)}"
-       border="1" cellpadding="10">
-
-    <thead>
-    <tr>
-        <th>ID</th>
-        <th>Colmeia</th>
-        <th>Apiário</th>
-        <th>Data</th>
-        <th>Quadros ocupados</th>
-        <th>Condição da rainha</th>
-        <th>Alimento</th>
-        <th>Avaliação</th>
-        <th>Observações</th>
-        <th>Ações</th>
-    </tr>
-    </thead>
-
-    <tbody>
-    <tr th:each="inspecao : ${inspecoes}">
-        <td th:text="${inspecao.id}"></td>
-
-        <td th:text="${inspecao.colmeia.identificacao}"></td>
-
-        <td th:text="${inspecao.colmeia.apiario.nome}"></td>
-
-        <td th:text="${inspecao.dataInspecao}"></td>
-
-        <td th:text="${inspecao.quadrosOcupados}"></td>
-
-        <td th:text="${inspecao.condicaoRainha}"></td>
-
-        <td th:text="${inspecao.disponibilidadeAlimento}"></td>
-
-        <td th:text="${inspecao.avaliacaoGeral}"></td>
-
-        <td th:text="${inspecao.observacoes}"></td>
-
-        <td>
-            <a th:href="@{/inspecoes/{id}/editar(id=${inspecao.id})}">
-                Editar
+        <div class="acoes-topo">
+            <a th:href="@{/}" class="botao botao-secundario">
+                Voltar ao início
             </a>
 
-            <form th:action="@{/inspecoes/{id}/excluir(id=${inspecao.id})}"
-                  method="post"
-                  style="display:inline">
+            <a th:href="@{/inspecoes/novo}"
+               class="botao botao-principal">
+                + Registrar inspeção
+            </a>
+        </div>
+    </header>
 
-                <button type="submit">Excluir</button>
-            </form>
-        </td>
-    </tr>
-    </tbody>
-</table>
+    <section class="painel">
+
+        <div th:if="${colmeia != null}" class="historico">
+            <strong>Histórico individual</strong>
+
+            <span th:text="'Exibindo inspeções da colmeia ' + ${colmeia.identificacao}">
+                Colmeia
+            </span>
+        </div>
+
+        <h2 th:if="${colmeia != null}">
+            Histórico de inspeções
+        </h2>
+
+        <h2 th:if="${colmeia == null}">
+            Todas as inspeções
+        </h2>
+
+        <div th:if="${#lists.isEmpty(inspecoes)}" class="vazio">
+            <h3>Nenhuma inspeção cadastrada</h3>
+
+            <p>
+                Registre uma inspeção para começar a acompanhar suas colmeias.
+            </p>
+
+            <a th:href="@{/inspecoes/novo}"
+               class="botao botao-principal">
+                Registrar primeira inspeção
+            </a>
+        </div>
+
+        <div th:unless="${#lists.isEmpty(inspecoes)}"
+             class="tabela-container">
+
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Colmeia</th>
+                    <th>Apiário</th>
+                    <th>Data</th>
+                    <th>Quadros</th>
+                    <th>Condição da rainha</th>
+                    <th>Alimento</th>
+                    <th>Avaliação</th>
+                    <th>Observações</th>
+                    <th>Ações</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="inspecao : ${inspecoes}">
+
+                    <td th:text="${inspecao.id}"></td>
+
+                    <td class="colmeia"
+                        th:text="${inspecao.colmeia.identificacao}">
+                    </td>
+
+                    <td th:text="${inspecao.colmeia.apiario.nome}"></td>
+
+                    <td th:text="${inspecao.dataInspecao != null
+                        ? #temporals.format(inspecao.dataInspecao, 'dd/MM/yyyy')
+                        : '-'}">
+                    </td>
+
+                    <td th:text="${inspecao.quadrosOcupados}"></td>
+
+                    <td th:text="${inspecao.condicaoRainha}"></td>
+
+                    <td th:text="${inspecao.disponibilidadeAlimento}"></td>
+
+                    <td>
+                        <span class="avaliacao"
+                              th:classappend="${inspecao.avaliacaoGeral == 'Boa'
+                                ? ' boa'
+                                : inspecao.avaliacaoGeral == 'Atenção'
+                                    ? ' atencao'
+                                    : inspecao.avaliacaoGeral == 'Crítica'
+                                        ? ' critica'
+                                        : ' avaliacao-desconhecida'}"
+                              th:text="${inspecao.avaliacaoGeral}">
+                        </span>
+                    </td>
+
+                    <td class="observacoes"
+                        th:text="${inspecao.observacoes != null
+                            and !#strings.isEmpty(inspecao.observacoes)
+                            ? inspecao.observacoes
+                            : 'Sem observações'}">
+                    </td>
+
+                    <td>
+                        <div class="acoes">
+
+                            <a th:href="@{/inspecoes/{id}/editar(id=${inspecao.id})}"
+                               class="editar">
+                                Editar
+                            </a>
+
+                            <form class="form-excluir"
+                                  th:action="@{/inspecoes/{id}/excluir(id=${inspecao.id})}"
+                                  method="post"
+                                  onsubmit="return confirm('Deseja realmente excluir esta inspeção?');">
+
+                                <button type="submit"
+                                        class="botao botao-excluir">
+                                    Excluir
+                                </button>
+
+                            </form>
+
+                        </div>
+                    </td>
+
+                </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+</div>
 
 </body>
 </html>

@@ -5,6 +5,9 @@ import br.com.startupone.service.DashboardService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import java.util.List;
 
 @Controller
 public class DashboardController {
@@ -16,8 +19,12 @@ public class DashboardController {
     }
 
     @GetMapping("/dashboard")
-    public String dashboard(Model model) {
+    public String dashboard(
+            @RequestParam(required = false) Long colmeiaId,
+            Model model
+    ) {
 
+        // Indicadores gerais
         model.addAttribute(
                 "totalApiarios",
                 dashboardService.contarApiarios()
@@ -47,6 +54,23 @@ public class DashboardController {
                 "alertasResolvidos",
                 dashboardService.contarAlertasResolvidos()
         );
+
+        // Lista de colmeias para o filtro
+        model.addAttribute(
+                "colmeias",
+                dashboardService.listarColmeias()
+        );
+
+        model.addAttribute("colmeiaSelecionada", colmeiaId);
+
+        // Busca e converte as leituras para os gráficos
+        List<DashboardLeituraDTO> leituras =
+                dashboardService.buscarLeiturasRecentes(colmeiaId)
+                        .stream()
+                        .map(DashboardLeituraDTO::converter)
+                        .toList();
+
+        model.addAttribute("leiturasGrafico", leituras);
 
         return "dashboard";
     }

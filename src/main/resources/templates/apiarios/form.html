@@ -4,52 +4,225 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Cadastro de Apiário | Startup One</title>
+
+    <style>
+        :root {
+            --mel: #F2C230;
+            --dourado: #E0AF16;
+            --preto: #292313;
+            --creme: #FFF9E8;
+            --branco: #FFFFFF;
+            --cinza: #77716A;
+            --borda: #EDE3CA;
+            --vermelho: #B93838;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            background: var(--creme);
+            color: var(--preto);
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .marca {
+            color: var(--dourado);
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        h1 {
+            font-size: 29px;
+            margin: 10px 0;
+        }
+
+        .subtitulo {
+            color: var(--cinza);
+            margin-bottom: 28px;
+        }
+
+        .painel {
+            background: var(--branco);
+            padding: 30px;
+            border: 1px solid var(--borda);
+            border-radius: 16px;
+            box-shadow: 0 4px 18px rgba(41, 35, 19, 0.05);
+        }
+
+        .campo {
+            margin-bottom: 23px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 9px;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid var(--borda);
+            border-radius: 9px;
+            font-size: 15px;
+            outline: none;
+            color: var(--preto);
+            background: #FFFEFB;
+        }
+
+        input:focus {
+            border-color: var(--dourado);
+            box-shadow: 0 0 0 3px rgba(224, 175, 22, 0.15);
+        }
+
+        .erro {
+            display: block;
+            margin-top: 7px;
+            color: var(--vermelho);
+            font-size: 13px;
+        }
+
+        .botoes {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .botao {
+            padding: 13px 20px;
+            border: none;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .botao-principal {
+            background: var(--mel);
+            color: var(--preto);
+        }
+
+        .botao-secundario {
+            background: #F3F0E8;
+            color: var(--preto);
+        }
+
+        @media (max-width: 500px) {
+            body {
+                padding: 25px 12px;
+            }
+
+            .painel {
+                padding: 22px;
+            }
+
+            .botoes {
+                flex-direction: column;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-<h1 th:text="${apiario.id == null ? 'Cadastrar Apiário' : 'Editar Apiário'}">
-    Cadastro de Apiário
-</h1>
+<div class="container">
 
-<form th:action="@{/apiarios/salvar}"
-      th:object="${apiario}"
-      method="post">
+    <div class="marca">Startup One | Gestão Apícola</div>
 
-    <input type="hidden" th:field="*{id}">
+    <h1 th:text="${apiario.id == null ? 'Cadastrar Apiário' : 'Editar Apiário'}">
+        Cadastro de Apiário
+    </h1>
 
-    <div>
-        <label for="nome">Nome do apiário:</label>
-        <input type="text" id="nome" th:field="*{nome}">
-        <span th:if="${#fields.hasErrors('nome')}"
-              th:errors="*{nome}"></span>
-    </div>
+    <p class="subtitulo">
+        Informe os dados para manter seu apiário organizado.
+    </p>
 
-    <br>
+    <section class="painel">
 
-    <div>
-        <label for="localizacao">Localização:</label>
-        <input type="text" id="localizacao" th:field="*{localizacao}">
-        <span th:if="${#fields.hasErrors('localizacao')}"
-              th:errors="*{localizacao}"></span>
-    </div>
+        <form th:action="@{/apiarios/salvar}"
+              th:object="${apiario}"
+              method="post">
 
-    <br>
+            <input type="hidden" th:field="*{id}">
 
-    <div>
-        <label for="responsavel">Responsável:</label>
-        <input type="text" id="responsavel" th:field="*{responsavel}">
-        <span th:if="${#fields.hasErrors('responsavel')}"
-              th:errors="*{responsavel}"></span>
-    </div>
+            <div class="campo">
+                <label for="nome">Nome do apiário</label>
 
-    <br>
+                <input type="text"
+                       id="nome"
+                       th:field="*{nome}"
+                       placeholder="Ex.: Apiário Serra Verde">
 
-    <button type="submit">Salvar</button>
+                <span class="erro"
+                      th:if="${#fields.hasErrors('nome')}"
+                      th:errors="*{nome}">
+                </span>
+            </div>
 
-    <a th:href="@{/templates/apiarios}">Cancelar</a>
+            <div class="campo">
+                <label for="localizacao">Localização</label>
 
-</form>
+                <input type="text"
+                       id="localizacao"
+                       th:field="*{localizacao}"
+                       placeholder="Ex.: São Paulo - SP">
+
+                <span class="erro"
+                      th:if="${#fields.hasErrors('localizacao')}"
+                      th:errors="*{localizacao}">
+                </span>
+            </div>
+
+            <div class="campo">
+                <label for="responsavel">Responsável</label>
+
+                <input type="text"
+                       id="responsavel"
+                       th:field="*{responsavel}"
+                       placeholder="Nome do responsável">
+
+                <span class="erro"
+                      th:if="${#fields.hasErrors('responsavel')}"
+                      th:errors="*{responsavel}">
+                </span>
+            </div>
+
+            <div class="botoes">
+
+                <button type="submit"
+                        class="botao botao-principal">
+                    Salvar apiário
+                </button>
+
+                <a th:href="@{/apiarios}"
+                   class="botao botao-secundario">
+                    Cancelar
+                </a>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
 
 </body>
 </html>

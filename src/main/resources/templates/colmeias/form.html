@@ -4,100 +4,275 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Cadastro de Colmeia | Startup One</title>
+
+    <style>
+        :root {
+            --mel: #F2C230;
+            --dourado: #E0AF16;
+            --preto: #292313;
+            --creme: #FFF9E8;
+            --branco: #FFFFFF;
+            --cinza: #77716A;
+            --borda: #EDE3CA;
+            --vermelho: #B93838;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            background: var(--creme);
+            color: var(--preto);
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 680px;
+            margin: auto;
+        }
+
+        .marca {
+            color: var(--dourado);
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: 29px;
+            margin: 10px 0;
+        }
+
+        .subtitulo {
+            color: var(--cinza);
+            margin-bottom: 28px;
+        }
+
+        .painel {
+            background: var(--branco);
+            padding: 30px;
+            border: 1px solid var(--borda);
+            border-radius: 16px;
+            box-shadow: 0 4px 18px rgba(41, 35, 19, 0.05);
+        }
+
+        .campo {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid var(--borda);
+            border-radius: 9px;
+            font-size: 15px;
+            color: var(--preto);
+            background: #FFFEFB;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: var(--dourado);
+            box-shadow: 0 0 0 3px rgba(224, 175, 22, 0.15);
+        }
+
+        .erro {
+            display: block;
+            margin-top: 7px;
+            color: var(--vermelho);
+            font-size: 13px;
+        }
+
+        .dica {
+            display: block;
+            margin-top: 7px;
+            color: var(--cinza);
+            font-size: 12px;
+        }
+
+        .botoes {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .botao {
+            padding: 13px 20px;
+            border: none;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .botao-principal {
+            background: var(--mel);
+            color: var(--preto);
+        }
+
+        .botao-secundario {
+            background: #F3F0E8;
+            color: var(--preto);
+        }
+
+        @media (max-width: 500px) {
+            body {
+                padding: 25px 12px;
+            }
+
+            .painel {
+                padding: 22px;
+            }
+
+            .botoes {
+                flex-direction: column;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-<h1 th:text="${colmeia.id == null ? 'Cadastrar Colmeia' : 'Editar Colmeia'}">
-    Cadastro de Colmeia
-</h1>
+<div class="container">
 
-<form th:action="@{/colmeias/salvar}"
-      th:object="${colmeia}"
-      method="post">
+    <div class="marca">Startup One | Gestão Apícola</div>
 
-    <input type="hidden" th:field="*{id}">
+    <h1 th:text="${colmeia.id == null ? 'Cadastrar Colmeia' : 'Editar Colmeia'}">
+        Cadastro de Colmeia
+    </h1>
 
-    <div>
-        <label for="identificacao">Identificação:</label>
-        <input type="text" id="identificacao"
-               th:field="*{identificacao}">
+    <p class="subtitulo">
+        Informe os dados da colmeia e associe-a a um apiário.
+    </p>
 
-        <span th:if="${#fields.hasErrors('identificacao')}"
-              th:errors="*{identificacao}"></span>
-    </div>
+    <section class="painel">
 
-    <br>
+        <form th:action="@{/colmeias/salvar}"
+              th:object="${colmeia}"
+              method="post">
 
-    <div>
-        <label for="apiario">Apiário:</label>
+            <input type="hidden" th:field="*{id}">
 
-        <select id="apiario" th:field="*{apiario.id}">
-            <option value="">Selecione um apiário</option>
+            <div class="campo">
+                <label for="identificacao">Identificação da colmeia</label>
 
-            <option th:each="apiario : ${apiarios}"
-                    th:value="${apiario.id}"
-                    th:text="${apiario.nome}">
-            </option>
-        </select>
+                <input type="text"
+                       id="identificacao"
+                       th:field="*{identificacao}"
+                       placeholder="Ex.: COL-001">
 
-        <span th:if="${#fields.hasErrors('apiario')}"
-              th:errors="*{apiario}"></span>
-    </div>
+                <span class="erro"
+                      th:if="${#fields.hasErrors('identificacao')}"
+                      th:errors="*{identificacao}">
+                </span>
+            </div>
 
-    <br>
+            <div class="campo">
+                <label for="apiario">Apiário vinculado</label>
 
-    <div>
-        <label for="tipoAbelha">Tipo de abelha:</label>
+                <select id="apiario" th:field="*{apiario.id}">
+                    <option value="">Selecione um apiário</option>
 
-        <select id="tipoAbelha" th:field="*{tipoAbelha}">
-            <option value="">Selecione</option>
-            <option value="Apis mellifera">Apis mellifera</option>
-            <option value="Jataí">Jataí</option>
-            <option value="Mandaçaia">Mandaçaia</option>
-            <option value="Uruçu">Uruçu</option>
-            <option value="Outra">Outra</option>
-        </select>
+                    <option th:each="apiario : ${apiarios}"
+                            th:value="${apiario.id}"
+                            th:text="${apiario.nome}">
+                    </option>
+                </select>
 
-        <span th:if="${#fields.hasErrors('tipoAbelha')}"
-              th:errors="*{tipoAbelha}"></span>
-    </div>
+                <span class="erro"
+                      th:if="${#fields.hasErrors('apiario')}"
+                      th:errors="*{apiario}">
+                </span>
 
-    <br>
+                <span class="dica">
+                    Selecione o apiário ao qual esta colmeia pertence.
+                </span>
+            </div>
 
-    <div>
-        <label for="dataInstalacao">Data de instalação:</label>
+            <div class="campo">
+                <label for="tipoAbelha">Espécie ou tipo de abelha</label>
 
-        <input type="date" id="dataInstalacao"
-               th:field="*{dataInstalacao}">
+                <select id="tipoAbelha" th:field="*{tipoAbelha}">
+                    <option value="">Selecione</option>
+                    <option value="Apis mellifera">Apis mellifera</option>
+                    <option value="Jataí">Jataí</option>
+                    <option value="Mandaçaia">Mandaçaia</option>
+                    <option value="Uruçu">Uruçu</option>
+                    <option value="Outra">Outra</option>
+                </select>
 
-        <span th:if="${#fields.hasErrors('dataInstalacao')}"
-              th:errors="*{dataInstalacao}"></span>
-    </div>
+                <span class="erro"
+                      th:if="${#fields.hasErrors('tipoAbelha')}"
+                      th:errors="*{tipoAbelha}">
+                </span>
+            </div>
 
-    <br>
+            <div class="campo">
+                <label for="dataInstalacao">Data de instalação</label>
 
-    <div>
-        <label for="status">Status:</label>
+                <input type="date"
+                       id="dataInstalacao"
+                       th:field="*{dataInstalacao}">
 
-        <select id="status" th:field="*{status}">
-            <option value="">Selecione</option>
-            <option value="Ativa">Ativa</option>
-            <option value="Inativa">Inativa</option>
-            <option value="Em manutenção">Em manutenção</option>
-        </select>
+                <span class="erro"
+                      th:if="${#fields.hasErrors('dataInstalacao')}"
+                      th:errors="*{dataInstalacao}">
+                </span>
+            </div>
 
-        <span th:if="${#fields.hasErrors('status')}"
-              th:errors="*{status}"></span>
-    </div>
+            <div class="campo">
+                <label for="status">Status operacional</label>
 
-    <br>
+                <select id="status" th:field="*{status}">
+                    <option value="">Selecione</option>
+                    <option value="Ativa">Ativa</option>
+                    <option value="Inativa">Inativa</option>
+                    <option value="Em manutenção">Em manutenção</option>
+                </select>
 
-    <button type="submit">Salvar</button>
+                <span class="erro"
+                      th:if="${#fields.hasErrors('status')}"
+                      th:errors="*{status}">
+                </span>
+            </div>
 
-    <a th:href="@{/colmeias}">Cancelar</a>
+            <div class="botoes">
 
-</form>
+                <button type="submit"
+                        class="botao botao-principal">
+                    Salvar colmeia
+                </button>
+
+                <a th:href="@{/colmeias}"
+                   class="botao botao-secundario">
+                    Cancelar
+                </a>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
 
 </body>
 </html>
